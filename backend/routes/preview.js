@@ -13,11 +13,7 @@ function safeProjectName(name) {
 }
 
 // ── Security: localhost-only middleware ───────────────────────────────────
-function localOnly(req, res, next) {
-  const ip = req.socket.remoteAddress || '';
-  if (ip === '127.0.0.1' || ip === '::1' || ip === '::ffff:127.0.0.1') return next();
-  res.status(403).send('Forbidden');
-}
+const { localOnly } = require('../services/netGuard');
 
 router.get('/:proj/{*filePath}', localOnly, (req, res) => {
   if (!safeProjectName(req.params.proj))

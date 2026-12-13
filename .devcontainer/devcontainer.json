@@ -1,0 +1,9 @@
+{
+  "name": "OrinIDE",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+  "postCreateCommand": "npm install && node scripts/get-three.js || true",
+  "forwardPorts": [3000],
+  "portsAttributes": { "3000": { "label": "OrinIDE", "onAutoForward": "openBrowser" } },
+  "containerEnv": { "HOST": "0.0.0.0", "ORIN_ALLOW_LAN": "1" },
+  "postStartCommand": "node backend/server.js &"
+}

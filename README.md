@@ -1,565 +1,396 @@
 <div align="center">
 
-<img src="assets/banner.svg" width="100%" alt="OrinIDE banner" />
+<img src="assets/banner.svg" alt="OrinIDE: agentic AI IDE and 3D game maker" width="100%">
 
-**A full AI-augmented code editor that runs in your browser — terminal, file system, and multi-model AI, all local.**
+<br>
 
-[![npm version](https://img.shields.io/npm/v/orin-ide?style=for-the-badge&logo=npm&logoColor=white&color=cb3837)](https://www.npmjs.com/package/orin-ide)
-[![npm downloads](https://img.shields.io/npm/dt/orin-ide?style=for-the-badge&logo=npm&logoColor=white&color=cb3837)](https://www.npmjs.com/package/orin-ide)
-[![Node.js](https://img.shields.io/badge/node-%3E%3D18-brightgreen?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](./LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows%20%7C%20Android-lightgrey?style=for-the-badge)](https://github.com/nandandas2407-web/orin-ide)
-[![Powered by OpenRouter](https://img.shields.io/badge/powered%20by-OpenRouter-8b5cf6?style=for-the-badge)](https://openrouter.ai)
+[![Stars](https://img.shields.io/github/stars/nandandas2407-web/orin-ide?style=for-the-badge&color=9D5CFF&labelColor=08080C)](https://github.com/nandandas2407-web/orin-ide/stargazers)
+[![Forks](https://img.shields.io/github/forks/nandandas2407-web/orin-ide?style=for-the-badge&color=7C3AED&labelColor=08080C)](https://github.com/nandandas2407-web/orin-ide/network/members)
+[![Issues](https://img.shields.io/github/issues/nandandas2407-web/orin-ide?style=for-the-badge&color=C084FC&labelColor=08080C)](https://github.com/nandandas2407-web/orin-ide/issues)
+[![License](https://img.shields.io/badge/license-MIT-C9A6FF?style=for-the-badge&labelColor=08080C)](LICENSE)
+[![Version](https://img.shields.io/badge/version-1.3.0-9D5CFF?style=for-the-badge&labelColor=08080C)](CHANGELOG.md)
 
-**[Docs](https://orinide.netlify.app) · [npm Package](https://www.npmjs.com/package/orin-ide) · [Report a Bug](https://github.com/nandandas2407-web/orin-ide/issues) · [Request a Feature](https://github.com/nandandas2407-web/orin-ide/issues)**
+[![Node](https://img.shields.io/badge/node-%E2%89%A518-7C3AED?style=flat-square&logo=nodedotjs&logoColor=white&labelColor=16161E)](https://nodejs.org)
+[![Works on Android](https://img.shields.io/badge/Android-Termux%20ready-9D5CFF?style=flat-square&logo=android&logoColor=white&labelColor=16161E)](#run-it)
+[![Docker](https://img.shields.io/badge/Docker-ready-7C3AED?style=flat-square&logo=docker&logoColor=white&labelColor=16161E)](#run-it)
+[![Open in Codespaces](https://img.shields.io/badge/Codespaces-open-9D5CFF?style=flat-square&logo=github&logoColor=white&labelColor=16161E)](https://codespaces.new/nandandas2407-web/orin-ide)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-C084FC?style=flat-square&labelColor=16161E)](CONTRIBUTING.md)
+![OpenRouter](https://img.shields.io/badge/OpenRouter-free%20models-9D5CFF?style=flat-square&labelColor=16161E)
+![NVIDIA NIM](https://img.shields.io/badge/NVIDIA%20NIM-Nemotron-76B900?style=flat-square&logo=nvidia&logoColor=white&labelColor=16161E)
+![Groq](https://img.shields.io/badge/Groq-fast-F55036?style=flat-square&labelColor=16161E)
+![Gemini](https://img.shields.io/badge/Gemini-free%20tier-4285F4?style=flat-square&logo=googlegemini&logoColor=white&labelColor=16161E)
+![Ollama](https://img.shields.io/badge/Ollama-local-ffffff?style=flat-square&logo=ollama&logoColor=white&labelColor=16161E)
 
-</div>
+### Code with AI agents. Build 3D games by talking to them. All from your phone.
 
-<br/>
+**OrinIDE** is a self-hosted IDE with an **agent harness** (planner, coder and reviewer on any AI provider) and **Beast Mode**, a drag-and-drop **3D game maker** with touch controls and a live AI Copilot that can build a whole game from one sentence.
 
-## Table of Contents
+[**Run it**](#run-it) &nbsp;·&nbsp; [**Beast Mode**](#beast-mode) &nbsp;·&nbsp; [**Harness**](#the-orin-harness) &nbsp;·&nbsp; [**Providers**](#providers-and-live-model-sync) &nbsp;·&nbsp; [**What's new**](#whats-new-in-v130) &nbsp;·&nbsp; [**Roadmap**](#roadmap) &nbsp;·&nbsp; [**Share**](#share-it)
 
-- [What is OrinIDE?](#what-is-orinide)
-- [Preview](#preview)
-- [Quick Start](#quick-start)
-- [Android / Termux Setup](#android--termux-setup)
-- [Features](#features)
-- [Keyboard Shortcuts](#keyboard-shortcuts)
-- [AI Models](#ai-models)
-- [Project Structure](#project-structure)
-- [Security](#security)
-- [Requirements](#requirements)
-- [Contributing](#contributing)
-- [License](#license)
-- [Changelog](#changelog)
+<br>
 
-<br/>
+<img src="assets/demo-tour.gif" alt="OrinIDE tour: harness, model picker, Beast Mode Copilot, assets, controls, lighting, mobile" width="86%">
 
-## What is OrinIDE?
-
-**OrinIDE** is a fully-featured, AI-augmented code editor that runs entirely in your browser — backed by a lightweight local Node.js server. There's no cloud account, no IDE subscription, and no upload of your code anywhere.
-
-Run one command:
-
-```bash
-npx orin-ide
-```
-
-Open `localhost:3000`, and you have a complete coding environment — real terminal, full file system, multi-model AI chat, multi-agent AI collaboration, a diff viewer, and a lot more.
-
-> Built by **[Nandan Das](https://orinide.netlify.app)** — runs on desktop, laptop, and even Android via Termux.
-
-<br/>
-
-## Preview
-
-<div align="center">
-
-<!--
-  🎬 DEMO VIDEO
-  Drop your exported clip in as `assets/preview.mp4` and it will play
-  right here on GitHub, npm, and any Markdown viewer that supports
-  inline <video>. The `poster` shows the preview.png screenshot as a
-  thumbnail until the video is played.
--->
-<video src="assets/preview.mp4" poster="assets/preview.png" width="800" controls muted playsinline>
-  Your Markdown viewer doesn't support inline video — watch it here instead:
-  <a href="assets/preview.mp4">assets/preview.mp4</a>
-</video>
-
-<p><sub>🎥 Demo video not attached yet — drop <code>preview.mp4</code> into <code>assets/</code> and it will show up here automatically.</sub></p>
-
-<br/>
-
-<a href="https://orinide.netlify.app">
-  <img src="assets/preview.png" alt="OrinIDE Preview Screenshot" width="800" />
-</a>
+<sub>If this saves you time, a star helps other people find it. <img src="assets/icons/spark.svg" width="14" height="14" align="top"></sub>
 
 </div>
 
-<br/>
+---
 
-## Quick Start
+## Why OrinIDE
+
+| | |
+|---|---|
+| <img src="assets/icons/bot.svg" width="18" height="18" align="top"> **Agents that actually finish** | Plan, code, run, verify, review. Failures go back to the coder automatically. Output is never left cut off in the middle of a file. |
+| <img src="assets/icons/globe.svg" width="18" height="18" align="top"> **Your models, your keys** | OpenRouter (newest free models synced live), NVIDIA NIM, Groq, Gemini, Cerebras, Mistral, OpenAI, Anthropic, Ollama. Use a different one per role. |
+| <img src="assets/icons/flag.svg" width="18" height="18" align="top"> **Games from a sentence** | Describe a game. The Director designs it, builds it step by step, play-tests it and fixes what breaks. |
+| <img src="assets/icons/terminal.svg" width="18" height="18" align="top"> **Made for phones** | Touch editor with a symbol bar, keyboard-aware layout, bottom sheets, working ZIP import/export. Runs in Termux. |
+| <img src="assets/icons/lock.svg" width="18" height="18" align="top"> **Local and private** | No account, no cloud. Binds to localhost, blocks cross-site calls. MIT licensed. |
+
+## Run it
+
+<a id="run-it"></a>
 
 ```bash
-# Zero install — run instantly
-npx orin-ide
-
-# Or install globally
-npm install -g orin-ide
-orin-ide
-
-# Custom port
-orin-ide --port 8080
+git clone https://github.com/nandandas2407-web/orin-ide.git
+cd orin-ide
+./start.sh                 # ready in about 0.1 s  →  http://127.0.0.1:3000
 ```
 
-Then open **[http://127.0.0.1:3000](http://127.0.0.1:3000)** in your browser.
+<details>
+<summary><b>Other ways to run it</b> (npx, Docker, Codespaces, Termux, Windows)</summary>
 
-<br/>
-
-## Android / Termux Setup
-
-Run OrinIDE directly on your Android phone using [Termux](https://termux.dev).
+### Android (Termux)
 
 ```bash
-# 0. Enable storage access (IMPORTANT)
-termux-setup-storage
-
-# 1. Update packages + install Node.js
-pkg update -y && pkg install nodejs-lts -y
-
-# 2. Install OrinIDE
+pkg update -y && pkg install -y nodejs git
 npm install -g orin-ide
-
-# 3. (Optional) Install Python & C/C++ compiler support
-bash $(npm root -g)/orin-ide/setup.sh
-
-# 4. Start OrinIDE
 orin-ide
 ```
 
-Then open **http://127.0.0.1:3000** in your mobile browser.
+Then open http://127.0.0.1:3000 in Chrome. Tip: use "Add to Home screen" for a full-screen app.
 
-<br/>
+<details>
+<summary>Lighter install (Node and git only)</summary>
 
-## Features
+The normal install also sets up C/C++, Python, Ruby, Lua and PHP so you can run code in those languages. If you only need the IDE:
 
-<details open>
-<summary><strong>🤖 AI Assistant</strong></summary>
-<br/>
-
-| | |
-|---|---|
-| **Multi-Model AI Chat** | Chat with AI models via OpenRouter — DeepSeek, Gemini, GPT, Claude, Gemma, and more. |
-| **Streaming Responses** | Real-time token-by-token streaming with auto-scroll and scroll-lock detection. |
-| **Chat Modes** | Chat, Generate, Edit, Patch, and Explain — each mode tailors the AI's output format. |
-| **Patch Mode** | AI outputs surgical `@@patch` diffs instead of full file rewrites. |
-| **AI Continuation** | Auto-resumes from exactly where it left off if a response gets cut off — verified against the model's actual finish signal, not a guess, so it never silently hands you half a file. |
-| **Project-Wide Context** | AI reads every file in your project before each message. |
-| **System Prompt Engineering** | Format rules placed first for free-model compliance. |
-| **Model Picker** | Switch models from the top bar. Shows token usage, context limits, and model health. |
-| **Chat Sessions** | Multi-session system with tags, pin/unpin, rename, export/import, stats, and search. |
-| **@Skill Mention** | Type `@` in chat for an autocomplete dropdown of all skills. |
-
+```bash
+npm install -g orin-ide --ignore-scripts
+orin-ide
+```
 </details>
 
 <details>
-<summary><strong>🕸️ Agentic Mode — Multi-Agent Collaboration</strong></summary>
-<br/>
+<summary>Install errors like "dpkg was interrupted"?</summary>
 
-A team of four specialized AI agents work your request end-to-end, in sequence, each building on the last:
+Run `dpkg --configure -a`, then `apt --fix-broken install -y`, then try again. Install Termux from F-Droid or GitHub, not the Play Store.
+</details>
+
+| How | Command |
+|---|---|
+| **npx** | `npx orin-ide` |
+| **Docker** | `docker compose up --build` then open http://127.0.0.1:3000 |
+| **GitHub Codespaces** | click the Codespaces badge above, the port opens automatically |
+| **Android (Termux)** | `pkg install -y nodejs git && git clone https://github.com/nandandas2407-web/orin-ide.git && cd orin-ide && ./start.sh` |
+| **Windows / macOS / Linux** | install Node 18+, then `node backend/server.js` |
+
+Launcher switches: `--lan` (share on your Wi-Fi), `-p 8080` (port), `--open` (open the browser), `--install` (force reinstall). Dependencies are installed only when something is missing.
+
+Add your API key in **Settings → Providers**. OpenRouter free models work without a credit card.
+</details>
+
+---
+
+## Screenshots
+
+<table>
+<tr>
+<td width="50%"><img src="assets/screens/ide-harness.png" alt="OrinIDE with the Orin Harness panel"><br><sub><b>Orin Harness</b> next to your code: plan, tool calls, verify, review, undo</sub></td>
+<td width="50%"><img src="assets/screens/model-picker.png" alt="Model picker"><br><sub><b>Any provider per role</b> with FREE and context-size badges</sub></td>
+</tr>
+<tr>
+<td><img src="assets/screens/beast-copilot-director.png" alt="Beast Copilot and Game Director"><br><sub><b>Game Director</b> builds a whole game step by step</sub></td>
+<td align="center"><img src="assets/screens/beast-controls.png" alt="Controls designer" height="420"><br><sub><b>Touch controls designer</b></sub></td>
+</tr>
+</table>
+
+<details>
+<summary><b>More screenshots</b> (Beast Mode panels and phone)</summary>
+
+<table>
+<tr>
+<td align="center"><img src="assets/screens/beast-assets.png" alt="Assets" height="460"><br><sub>Assets: models, textures, skies, audio, ZIP packs</sub></td>
+<td align="center"><img src="assets/screens/beast-inspector.png" alt="Inspector" height="460"><br><sub>Inspector: material slots, tiling, AI box</sub></td>
+<td align="center"><img src="assets/screens/beast-lighting.png" alt="Lighting" height="460"><br><sub>Lighting and effects</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="assets/screens/beast-animation.png" alt="Animation" height="460"><br><sub>GLB animation mapping</sub></td>
+<td align="center"><img src="assets/screens/beast-hierarchy.png" alt="Hierarchy" height="460"><br><sub>Hierarchy with Ask-AI</sub></td>
+<td align="center"><img src="assets/screens/beast-floating-copilot.png" alt="Floating Copilot" height="460"><br><sub>Copilot as a floating window</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="assets/screens/mobile-beast-copilot.png" alt="Phone: Copilot" height="460"><br><sub>Phone: Copilot sheet</sub></td>
+<td align="center"><img src="assets/screens/mobile-beast-controls.png" alt="Phone: controls" height="460"><br><sub>Phone: controls designer</sub></td>
+<td align="center"><img src="assets/screens/mobile-editor.png" alt="Phone: touch editor" height="460"><br><sub>Phone: touch editor</sub></td>
+</tr>
+</table>
+</details>
+
+---
+
+## What's new in v1.3.0
+
+| | |
+|---|---|
+| <img src="assets/icons/bolt.svg" width="18" height="18" align="top"> **Beast Mode** | Unity/Godot-style 3D game maker with touch controls, drag and drop, lighting, scripts, play mode and export |
+| <img src="assets/icons/spark.svg" width="18" height="18" align="top"> **Beast Copilot** | Live chat AI that operates the editor: add a joystick, make a model the player, animate it, light the scene, test and fix |
+| <img src="assets/icons/flag.svg" width="18" height="18" align="top"> **Game Director** | One sentence in, a complete playable game out (design, build steps, systems, play-test, fixes) |
+| <img src="assets/icons/layers.svg" width="18" height="18" align="top"> **AI in every panel** | An Ask-AI box in the Inspector, Lighting, Controls, Game, Scripts, Hierarchy and Library |
+| <img src="assets/icons/image.svg" width="18" height="18" align="top"> **Import almost anything** | GLB GLTF FBX OBJ DAE STL PLY, PNG JPG WEBP TGA TIFF, HDR EXR skies, audio, ZIP packs, folders, any other file |
+| <img src="assets/icons/users.svg" width="18" height="18" align="top"> **Orin Harness** | Planner, coder, reviewer on different providers, self-healing verify loop, checkpoints, `ORIN.md` memory |
+| <img src="assets/icons/refresh.svg" width="18" height="18" align="top"> **Live model sync** | Newest free OpenRouter models plus NVIDIA, Groq, Gemini, Cerebras and Mistral lists |
+| <img src="assets/icons/pencil.svg" width="18" height="18" align="top"> **No cut-off code** | Output limits are continued and stitched; long chats are summarised, not forgotten |
+| <img src="assets/icons/terminal.svg" width="18" height="18" align="top"> **Faster everything** | Frame-batched terminal with ANSI colour, lazy images, de-duplicated API reads, 0.1 s start-up |
+| <img src="assets/icons/lock.svg" width="18" height="18" align="top"> **Safer** | Loopback-only, cross-site requests blocked, hardened ZIP and vendor routes |
+| <img src="assets/icons/check.svg" width="18" height="18" align="top"> **Tested** | 14 automated tests (game logic and a real-server API suite) plus CI on Node 18, 20 and 22 |
+
+Full list: [CHANGELOG.md](CHANGELOG.md).
+
+---
+
+## Beast Mode
+
+Tap the **bolt** button (or **BEAST** in the phone top bar, or `Ctrl+Shift+B`).
+
+<img src="assets/screens/beast-copilot-director.png" alt="Game Director plan" width="82%">
+
+### The Copilot builds with you, live
+
+Say things like:
+
+- "add a joystick and make the player move"
+- "use my robot.glb as the player and animate it"
+- "make it a neon night with glow and fog"
+- "add 4 enemies that chase me and a lives counter"
+- "test the game and fix any problems"
+
+It acts through real editor actions (objects, prefabs, lighting, camera, controls, scripts, animation clips, play-tests), each one appears the moment it is written, and every turn has an **Undo**. It can run a **play-test with simulated input**, read the result and console errors, and repair its own mistakes.
+
+### Build a whole game from one sentence
+
+Type an idea and tap **Build full game**. The **Game Director**:
+
+1. designs the game (genre, camera, controls, look, win and lose conditions),
+2. builds it in checked steps: world, player and controls, level layout, enemies and pickups, rules, polish,
+3. adds ready-made **systems** (score, lives, health, timer, win condition, enemy waves, shooter, double jump, day-night),
+4. play-tests and fixes problems up to three rounds.
+
+Power tools it uses: `scatter` (hundreds of trees, rocks, coins), `array` (lines, rings, grids), `build_arena`, `ground`, `apply_template`, `add_system`.
+
+### Panels
+
+| Panel | What you do |
+|---|---|
+| **Scene view** | Orbit with one finger, pinch to zoom, tap to select, move/rotate/scale gizmo with snapping |
+| **Hierarchy / Inspector** | Rename, transform, material, textures, physics, tag, script, shadows, visibility, animation clips |
+| **Library** | Shapes, game objects (player, coin, enemy, bounce pad, moving platform, checkpoint, goal, lights). Tap to add, or hold and drag onto the scene |
+| **Assets** | Import models, textures, skies, audio, ZIP packs and folders. Drop a texture onto an object to apply it |
+| **Lighting** | Sun, ambient, sky, fog, exposure, bloom glow, vignette, sky image, music, day cycle, presets (Day, Sunset, Night, Overcast, Neon) |
+| **Controls** | Design the joystick, d-pad and buttons on a phone preview; any button name is readable in scripts |
+| **Scripts** | JavaScript with templates, live syntax check, symbol bar |
+| **Console** | Errors from your scripts, with an "Ask Copilot to fix" button |
+| **Play / Export** | Play with real touch controls; export a standalone `game/index.html` |
+
+**Panels are yours to arrange:** drag the splitters to resize (double-click to reset), collapse any panel, maximize the bottom dock, pop the Copilot out into a floating window, and drag the grip on phone sheets. The layout is remembered.
+
+### Playable presets
+
+| Preset | What it is |
+|---|---|
+| **Sky Islands** | Full 3D platformer: coins, patrolling enemies, bounce pads, moving platform, checkpoint, lives, goal |
+| **Movement Gym** | Test arena (stairs, gaps, walls, pads). Switch camera modes live to tune the feel |
+| **FPS Target Arena** | First-person shooter, 60 seconds, moving targets |
+| **Endless Runner 3D** | Auto-run in three lanes, gems, speed ramps up |
+| **Coin Collector** | Relaxed starter under a sunset sky |
+| **Playground / Empty** | Free play, blank slate |
+
+### Importing assets
+
+| Kind | Formats |
+|---|---|
+| Models | GLB, GLTF, FBX, OBJ (+MTL), DAE, STL, PLY (animations included) |
+| Textures | PNG, JPG, WEBP, TGA, TIFF, GIF: albedo, normal, roughness and glow slots with tiling |
+| Sky / lighting | HDR, EXR, or a JPG/PNG panorama |
+| Audio | MP3, WAV, OGG (background music or `game.sound()`) |
+| Packs | **ZIP** (unpacked with folders kept), whole **folders** |
+| Anything else | Stored in `game/assets/`, readable from scripts with `await game.loadText(path)` |
+
+<details>
+<summary><b>Scripting cheat sheet</b></summary>
+
+```js
+// attach to any object, or add as a global system
+self.update = (dt) => { self.rotation.y += dt; };
+self.onTrigger = (other, phase) => {
+  if (phase === 'enter' && other.tag === 'player') { game.state.addScore(1); self.destroy(); }
+};
+// input.move  input.look  input.button('jump')  input.pressed('shoot')
+// game.find(name)  game.findAll(tag)  game.spawn(type, {pos, color, physics, script, velocity})
+// game.ui.text(id, text)  game.win(msg)  game.gameOver(msg)  game.shake(0.3)  game.settings  game.sound(path)
+// self.play('Run')  self.teleport(x, y, z)  self.setColor('#ff0')  self.controller = false
+```
+</details>
+
+<details>
+<summary><b>Limits worth knowing</b></summary>
+
+Physics is box-based (no mesh colliders; rotation is visual only). Draco and KTX2 compressed GLB files are not supported yet. FBX in centimetre units is auto-scaled on import. The 3D engine (three.js, about 2 MB) is downloaded once on first use and cached; `npm run vendor:three` fetches it ahead of time for fully offline use.
+</details>
+
+---
+
+## The Orin Harness
+
+<img src="assets/screens/harness-panel.png" alt="Orin Harness" height="420" align="right">
+
+Open **AI Agents → Harness**.
 
 ```
-Architect  →  Coder  →  Reviewer  →  Integrator
- (plans)      (builds)   (audits)     (ships)
+ goal ─► Planner ─► Coder ◄──────────────┐
+                      │ read ls grep      │ self-heal
+                      │ write edit run    │ (up to 3 rounds)
+                      ▼                   │
+                    Verify ──── fail ─────┘
+                      │ pass
+                      ▼
+                   Reviewer ─ issues ─► Coder fixes ─► Done  (undo any time)
 ```
 
-| | |
+| Switch | Effect |
 |---|---|
-| **Autonomous Task Execution** | Hands a full multi-step build to the agent team — planning through implementation — with no micromanagement. |
-| **Per-Agent Model Selection** | Assign a different model to each of the 4 roles from the config panel. |
-| **Multi-Model Collaboration** | Each agent sees the previous agents' full output as context, budgeted to fit the model's window. |
-| **Self-Healing Generation** | If any agent's step is cut off mid-file, it auto-continues from exactly where it stopped before handing off — so a truncated response never gets silently passed down the pipeline or applied to your project. |
-| **Terminal-Aware** | Agents can emit `@@cmd:` shell commands (`npm install`, `git init`, etc.) — run individually or all at once, streamed live from a real shell. |
-| **Session Memory** | Every collaboration is auto-saved as a session — rename, switch, or delete from the sessions panel. |
+| **Plan** | Planner writes a checklist first |
+| **Self-heal** | Runs `node --check`, `py_compile`, `npm test`… and feeds failures back |
+| **Review** | A second model audits the final files |
+| **Checkpoint** | Snapshot before the run, one-tap undo |
+| **Autonomy** | Full, ask before commands, or plan only |
 
-</details>
+Slash commands: `/plan` `/fix` `/review` `/init` (writes `ORIN.md` project memory) `/undo`.
 
 <details>
-<summary><strong>🧠 AI Providers & Local Models</strong></summary>
-<br/>
+<summary><b>How it stays reliable with free models</b></summary>
 
-| | |
-|---|---|
-| **Multi-Provider Support** | OpenRouter, Anthropic, OpenAI, Groq, Together AI, Ollama (local), DeepSeek — all configurable. |
-| **Bring Your Own Provider (BYOP)** | Add any OpenAI-compatible API endpoint. |
-| **Local Model Support** | Run models locally via Ollama — TinyLlama, Mini models, and other lightweight LLMs. |
-| **Seamless Model Switching** | Switch between local and cloud models on the fly. |
-| **Custom API Endpoints** | Point to any OpenAI-compatible server — local or remote. |
-| **Provider Health** | Monitor provider status and model availability from the settings panel. |
-
+A plain-text tag protocol (`<write path="…">…</write>`) works with every model, no JSON function-calling needed. Replies cut off at the output limit are continued and stitched; an unclosed `<write>` is completed before saving. Old file bodies are replaced by "saved to disk" stubs so small-context models can run long. A safety filter blocks `sudo`, `rm -rf /`, `curl | sh`, force-push and servers that would hang the loop. Every run is logged to `.orin/runs/`.
 </details>
 
-<details>
-<summary><strong>🐞 AI Bug Fixer</strong></summary>
-<br/>
+---
 
-| | |
-|---|---|
-| **Auto-Detect Errors** | AI-powered bug detection scans your code for issues. |
-| **Explain Issues** | Plain-language explanations of what went wrong and why. |
-| **Suggest Fixes** | Generates corrected code with explanations for each fix. |
-| **Generate Corrected Code** | Produces ready-to-apply corrected code with full context. |
+## Providers and live model sync
 
-</details>
+Add keys in **Settings → Providers**, then tap **Sync latest models** (also automatic every 6 hours).
 
-<details>
-<summary><strong>✨ AI Inline Features</strong></summary>
-<br/>
-
-| | |
-|---|---|
-| **AI Explain on Hover** | Ctrl+Hover any word for a rich formatted tooltip with explanation. |
-| **Lightbulb Actions** | AI-powered code actions in the editor gutter — Fix, Explain, Refactor, Optimize. |
-| **AI Code Review** | Full-file review with inline severity-tagged comments. |
-| **AI Refactor** | Select code, describe the change, get a diff-previewed refactor. |
-| **Ghost Text Completions** | Inline AI completions as you type, Tab to accept. |
-| **AI Commit Messages** | Generates a conventional commit message from your staged diff. |
-| **Natural Language Terminal** | Describe what you want in plain English, get the shell command. |
-
-</details>
-
-<details>
-<summary><strong>📁 File Management</strong></summary>
-<br/>
-
-| | |
-|---|---|
-| **File Explorer** | Complete project file tree — create, rename, move, delete files and folders. |
-| **File Favorites** | Pin/unpin files to a Favorites section at the top of the file tree. |
-| **Global Search** | Project-wide keyword search with case-sensitive, whole-word, and regex options. |
-| **Find & Replace** | Cross-file find and replace with highlighted matches. |
-| **ZIP Export / Import** | Export any project as a `.zip`, or import one instantly. |
-| **Media Upload** | Drag-and-drop images, videos, and audio into your project. |
-| **Quick Open** | `Ctrl+P` opens a fuzzy file search modal. |
-
-</details>
-
-<details>
-<summary><strong>💻 Terminal</strong></summary>
-<br/>
-
-| | |
-|---|---|
-| **Real Terminal** | Fully interactive xterm.js shell — not a fake console. |
-| **Multiple Sessions** | Persistent terminal sessions that survive page refresh. |
-| **Session Bar** | Switch between terminal sessions with a session bar. |
-| **Terminal Themes** | Terminal colors sync to match the editor theme. |
-
-</details>
-
-<details>
-<summary><strong>🌿 Git Integration</strong></summary>
-<br/>
-
-| | |
-|---|---|
-| **Source Control Panel** | Shows branch name, staged/unstaged/untracked files. |
-| **Stage / Unstage** | Stage or unstage individual files or all at once. |
-| **Commit** | Commit with message (`Ctrl+Enter`). |
-| **Push / Pull** | Push and pull with status feedback. |
-| **Git Init** | Initialize a new repository. |
-| **Auto-Refresh** | Git sidebar auto-refreshes when it becomes visible. |
-
-</details>
-
-<details>
-<summary><strong>🎨 UI & Experience</strong></summary>
-<br/>
-
-| | |
-|---|---|
-| **Dark Purple Theme** | Deep-purple, cyberpunk-inspired UI. |
-| **Drag-to-Resize Panels** | Resize sidebar, chat panel, agents panel, and terminal by dragging. |
-| **Sidebar Positioning** | Dock the Explorer and AI Chat to the left or right independently. |
-| **Command Palette** | `Ctrl+Shift+P` opens a searchable command palette. |
-| **Voice Commands** | Web Speech API for voice-driven IDE actions. |
-| **Live Preview** | Opens an iframe-based live preview of the project's `index.html`. |
-| **Diff Viewer** | Review AI edits line-by-line in split or unified view. |
-| **Responsive Layout** | Fully responsive — works on desktop, tablet, and mobile. |
-| **Mobile Navigation** | Tab bar, FAB menu, and touch-optimized controls for Android. |
-
-</details>
-
-<br/>
-
-## Keyboard Shortcuts
-
-| General | Editor | AI Features | Navigation | Terminal |
-|---|---|---|---|---|
-| `Ctrl+P` Quick Open | `Ctrl+D` Select next occurrence | `Ctrl+Shift+I` Toggle AI completions | `Ctrl+Shift+F` Search sidebar | `` Ctrl+` `` Toggle terminal |
-| `Ctrl+Shift+P` Command Palette | `Ctrl+/` Toggle comment | `Ctrl+Shift+R` Toggle AI code review | `Ctrl+Shift+G` Git sidebar | `Ctrl+Shift+C` Copy selection |
-| `Ctrl+S` Save file | `Shift+Alt+F` Format document | `Ctrl+Shift+E` AI refactor selection | `Ctrl+Shift+S` Snippet Palette | `Ctrl+Shift+V` Paste |
-| `Ctrl+W` Close tab | `Ctrl+\` Split editor | `Ctrl+Hover` AI explain on hover | `Ctrl+Shift+H` Find & Replace | |
-| `Ctrl+N` New file | `Ctrl+G` Go to line | `Ctrl+L` Toggle AI Chat panel | | |
-| `Ctrl+B` Toggle sidebar | `F12` Go to definition | `Ctrl+Shift+A` Toggle AI Agents panel | | |
-| `Ctrl+,` Open Settings | | | | |
-| `Ctrl+K` Shortcuts Panel | | | | |
-
-<br/>
-
-## AI Models
-
-All models below are available on the [OpenRouter](https://openrouter.ai) free tier unless noted:
-
-| Model | Type | Notes |
+| Provider | Free? | Key |
 |---|---|---|
-| `openrouter/auto` | Auto | Auto-selects best free model (default) |
-| Poolside Laguna xs.2 | Free | Fast coding-focused model |
-| GLM-4.5 Air | Free | Z-AI free model |
-| Tencent HY3 | Free | Preview model |
-| GPT-OSS 120B | Free | OpenAI open-weights model |
-| Nvidia Nemotron 120B | Free | Powerful free model |
-| Google Gemma 3 27B | Free | Google's open model |
-| Cohere North Mini Code | Free | Free coding model |
-| DeepSeek V4 Pro | Paid | Best overall for code |
-| GPT-5.5 | Paid | OpenAI flagship |
-| Claude Opus 4.6 | Paid | Anthropic flagship |
+| **OpenRouter** | free models, no card, newest first | openrouter.ai/keys |
+| **NVIDIA NIM** (Nemotron, Qwen3-Coder, Kimi, DeepSeek…) | free credits | build.nvidia.com |
+| **Groq** | free tier | console.groq.com/keys |
+| **Google Gemini** | free tier | aistudio.google.com/apikey |
+| **Cerebras**, **Mistral** | free tiers | cloud.cerebras.ai, console.mistral.ai |
+| OpenAI, Anthropic, DeepSeek, Together | paid | provider dashboards |
+| **Ollama** | local and free | none |
 
-You can also enter **any custom OpenRouter model ID** directly in the settings panel.
+Any OpenAI-compatible endpoint can be added as a custom provider.
 
-<br/>
+---
 
-## Project Structure
+## Mobile, terminal and performance
+
+- **Touch editor** with syntax colours, auto-indent and a symbol bar (`{ } ( ) ; Tab`), kept in sync with Monaco.
+- **Keyboard-aware layout** so the editor is never hidden; bottom sheets you can resize.
+- **ZIP import/export** that works on phones (raw upload, any file picker, direct download).
+- **Terminal**: frame-batched output, ANSI colours, bounded history, server-side output coalescing.
+- **Faster start**: about 0.1 s (the old script ran `npm install` on every launch).
+- **Images and API**: lazy decoding, in-browser downscaling of big photos before upload, de-duplicated reads.
+- **Motion**: spring and ease transitions, sliding sheets, native-style screen changes, reduced-motion aware.
+
+---
+
+## Project layout
 
 ```
-orin-ide/
-├── backend/
-│   ├── server.js                  # Express server + WebSocket + AI proxy
-│   ├── routes/
-│   │   ├── files.js               # File system API + surgical patch endpoint
-│   │   ├── terminal.js            # PTY terminal over WebSocket
-│   │   ├── export.js              # ZIP export, Termux export
-│   │   └── preview.js             # Live preview route
-│   └── services/
-│       ├── terminalManager.js     # PTY session management
-│       └── watcherManager.js      # File change watcher (chokidar)
-├── frontend/
-│   └── public/
-│       ├── index.html             # Main app shell + splash screen
-│       ├── assets/
-│       │   ├── logo-mark.svg      # Full OrinIDE logo
-│       │   ├── logo-icon.svg      # 24px compact logo
-│       │   └── favicon.svg        # Browser favicon
-│       ├── css/                   # 9 modular stylesheets
-│       │   ├── main.css           # Core layout, variables, splash
-│       │   ├── sidebar.css        # Explorer, file tree, git panel
-│       │   ├── editor.css         # Editor, tabs, diff viewer
-│       │   ├── terminal.css       # Terminal panel
-│       │   ├── chat.css           # AI chat panel
-│       │   ├── modals.css         # All modal dialogs
-│       │   ├── mobile.css         # Mobile responsive
-│       │   ├── agents.css         # AI Agents panel
-│       │   └── overrides.css      # Fine-tuning overrides
-│       └── js/                    # 44 feature modules
-│           ├── app.js             # Main bootstrap + boot sequence
-│           ├── api.js             # API client + AI proxy
-│           ├── editor.js          # Monaco Editor manager
-│           ├── chat.js            # AI Chat with streaming
-│           ├── utils.js           # Utilities, parseFiles, parsePatches, renderMD
-│           ├── theme.js           # 4 editor themes with token rules
-│           ├── aiexplain.js       # AI explain on hover
-│           ├── ainline.js         # Lightbulb, long-press, context menu
-│           ├── aireview.js        # AI code review
-│           ├── airefactor.js      # AI refactor inline
-│           ├── aicodeactions.js   # AI code actions provider
-│           ├── agents.js          # Multi-agent collaboration
-│           ├── aiterminal.js      # Natural language to shell
-│           ├── aicommit.js        # AI commit messages
-│           ├── aicompletions.js   # Ghost text completions
-│           ├── filetree.js        # File explorer
-│           ├── fileicons.js       # 40+ file type icons
-│           ├── terminal.js        # xterm.js terminal
-│           ├── termthemes.js      # Terminal color themes
-│           ├── voicecommands.js   # Voice commands
-│           ├── voice.js           # Voice input for chat
-│           ├── skills.js          # Skills system
-│           ├── features.js        # Chat sessions manager
-│           ├── snippet*.js        # Snippet engine + palette
-│           ├── shortcuts.js       # Shortcuts panel
-│           ├── favorites.js       # File favorites
-│           ├── breadcrumb.js      # Breadcrumb navigation
-│           ├── spliteditor.js     # Split editor
-│           ├── gitdiff.js         # Git diff decorations
-│           ├── git-mgr.js         # Git source control panel
-│           ├── cmdpalette.js      # Command palette
-│           ├── quickopen.js       # Quick open file search
-│           ├── providers.js       # AI provider configs
-│           ├── preview.js         # Live preview
-│           ├── media.js           # Asset upload
-│           ├── imageapi.js        # Free image API
-│           ├── resizer.js         # Panel drag-to-resize
-│           ├── global-search.js   # Global search
-│           ├── sidebar-position.js # Sidebar docking
-│           ├── autosave-indicator.js # Dirty state indicator
-│           ├── vibe.js            # Diff viewer, code snapshots, startup
-│           └── orin_patches.js    # Final patches + provider setup
-├── bin/
-│   ├── orin-ide.js                # CLI entry point
-│   └── postinstall.js             # Post-install message
-├── assets/
-│   ├── logo-mark.svg              # Full logo (root copy)
-│   ├── preview.png                # Project preview screenshot
-│   └── preview.mp4                # Demo video (add your own)
-├── setup.sh                       # Termux dependency installer
-└── package.json
+backend/              Express server, terminal, files, AI proxy, checkpoints, three.js vendor cache
+frontend/public/js/   The IDE (providers-plus, api-plus, harness, mobile-plus, perf-plus, icons, …)
+frontend/public/js/beast/
+  core.js             game logic: physics, input, scene schema, presets, systems  (pure, unit-tested)
+  runtime.js          three.js scene + play mode
+  controls.js         on-screen joystick / d-pad / buttons
+  editor.js           the Unity/Godot-style editor
+  copilot.js          live AI, Game Director, ops
+tests/                node --test suites (game logic + real server)
 ```
 
-<br/>
+Contributing is easy: no build step. See [CONTRIBUTING.md](CONTRIBUTING.md). Run `npm run check` and `npm test` before a PR.
+
+---
+
+## Roadmap
+
+- [x] Agent harness with any provider per role
+- [x] Beast Mode 3D editor, Copilot, Game Director
+- [x] Universal asset import, texture slots, HDR skies, audio
+- [x] Docker, Codespaces, CI, tests
+- [ ] Mesh colliders and slopes
+- [ ] Draco / KTX2 compressed models
+- [ ] Visual scripting (blocks) for non-coders
+- [ ] Installable PWA and Android wrapper
+- [ ] More presets: racing, tower defence, puzzle
+- [ ] Multiplayer prototype
+- [ ] Share a game with one link
+
+Ideas welcome in [Discussions](https://github.com/nandandas2407-web/orin-ide/discussions) or as a [feature request](https://github.com/nandandas2407-web/orin-ide/issues/new?template=feature_request.yml).
+
+---
+
+## Share it
+
+Built something with Beast Mode? Post it and tag the repo. Help others find OrinIDE:
+
+[Share on X](https://twitter.com/intent/tweet?text=OrinIDE%3A%20an%20open-source%20agentic%20AI%20IDE%20and%203D%20game%20maker%20that%20runs%20in%20your%20browser%20and%20on%20your%20phone&url=https%3A%2F%2Fgithub.com%2Fnandandas2407-web%2Forin-ide) &nbsp;·&nbsp; [Reddit](https://www.reddit.com/submit?url=https%3A%2F%2Fgithub.com%2Fnandandas2407-web%2Forin-ide&title=OrinIDE%3A%20an%20open-source%20agentic%20AI%20IDE%20and%203D%20game%20maker%20that%20runs%20in%20your%20browser%20and%20on%20your%20phone) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgithub.com%2Fnandandas2407-web%2Forin-ide) &nbsp;·&nbsp; [Hacker News](https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fgithub.com%2Fnandandas2407-web%2Forin-ide&t=OrinIDE%3A%20agentic%20AI%20IDE%20and%203D%20game%20maker%20for%20browser%20and%20phone)
+
+<a href="https://star-history.com/#nandandas2407-web/orin-ide&Date"><img src="https://api.star-history.com/svg?repos=nandandas2407-web/orin-ide&type=Date&theme=dark" alt="Star history" width="520"></a>
+
+<a href="https://github.com/nandandas2407-web/orin-ide/graphs/contributors"><img src="https://contrib.rocks/image?repo=nandandas2407-web/orin-ide" alt="Contributors"></a>
+
+---
 
 ## Security
 
-Version `1.0.5`+ includes a full security hardening pass:
+OrinIDE can run shell commands, so it is local-first: it binds to `127.0.0.1`, rejects cross-origin API and WebSocket calls, and allows private-network clients only with `--lan`. **Do not expose it to the internet.** Details and reporting: [SECURITY.md](SECURITY.md).
 
-- Path traversal protection on all export routes via `safeProjectName()` validation
-- `Content-Disposition` header injection fixed
-- `targetDir` restricted to an allowlist of safe roots on Termux export
-- `localOnly` middleware added to all routes
-- WebSocket connection limit (max 10 simultaneous clients)
-- Broadened `rm` ban pattern to catch all dangerous variants
-- `multer` upgraded to `^2.0.0` — resolves 7 high-severity CVEs from `1.x`
-- `archiver` upgraded to `^7.0.1` — removes deprecated transitive dependencies
+## FAQ
 
-<br/>
-
-## Requirements
-
-| | |
-|---|---|
-| **Node.js** | `>= 18.0.0` |
-| **API Key** | [OpenRouter](https://openrouter.ai) (free tier available) for AI features |
-| **Browser** | Any modern browser — Chrome, Firefox, Edge, Brave |
-
-<br/>
-
-## Contributing
-
-Contributions, issues, and feature requests are welcome.
-
-1. Fork the repo
-2. Create a feature branch — `git checkout -b feat/your-feature`
-3. Commit your changes — `git commit -m "feat: add your feature"`
-4. Push to the branch — `git push origin feat/your-feature`
-5. Open a Pull Request
-
-Please check the [issues page](https://github.com/nandandas2407-web/orin-ide/issues) before opening a new one.
-
-<br/>
-
-## License
-
-**MIT** © 2026 [Nandan Das](https://orinide.netlify.app) — [nandandas2407@gmail.com](mailto:nandandas2407@gmail.com)
-
-See [LICENSE](./LICENSE) for full terms.
-
-<br/>
-
-## Changelog
-
-<details open>
-<summary><strong>v1.0.9 — Agentic Mode Crash Fix</strong></summary>
-
-**Agentic Mode**
-- Fixed a bug where every agent turn threw `ReferenceError: systemContent is not defined`, which made Agentic Mode fail immediately on every send (the multi-agent pipeline never actually produced output)
-- The agent's system prompt is now correctly preserved when the conversation is trimmed to fit the model's context budget, instead of being rebuilt from a variable that didn't exist in that scope
-- Agentic Mode (Architect → Coder → Reviewer → Integrator) is now fully functional end-to-end, including auto-continue on cut-off responses and running `@@cmd` shell commands from the results
-
+<details><summary><b>The agent says it has no API key</b></summary>
+Each role needs a key for its own provider. Pick another model for that role or add the key under Settings → Providers.
+</details>
+<details><summary><b>A free model returns 404 or 429</b></summary>
+Free models rotate and rate-limit. Tap Sync; OpenRouter models fall back to the free auto-router automatically.
+</details>
+<details><summary><b>Beast Mode says the 3D engine could not start</b></summary>
+It downloads three.js once on first use. Connect to the internet and retry, or run <code>npm run vendor:three</code>. It needs a browser with WebGL.
+</details>
+<details><summary><b>Can I undo what an agent did?</b></summary>
+Yes. Harness: Checkpoints, or the Undo button on the run summary. Beast Mode: every Copilot turn has Undo, plus the editor's own undo/redo.
+</details>
+<details><summary><b>Can I ship the game I made?</b></summary>
+Yes. Export writes a standalone <code>game/</code> folder (HTML, runtime, scene, assets). Zip the project and host it anywhere that serves static files.
 </details>
 
-<details>
-<summary><strong>v1.0.8 — Local AI Models, Agentic Mode, Bug Fixer, UI Redesign</strong></summary>
-
-**Local AI Model Support**
-- Integrated local model execution directly inside Orin IDE via Ollama
-- Support for running Ollama models, TinyLlama, Mini models, and other lightweight local LLMs
-- Install, manage, and run local models directly from the IDE without leaving the workspace
-
-**Agentic Mode**
-- New Agentic Mode for autonomous and multi-step task execution
-- Multiple mini AI models work together for improved reasoning and task completion
-- Intelligent orchestration between models for coding, debugging, and assistance
-- Phase-based workflow: Thinking → Planning → Coding → Integrating → Done
-- Fixed a crash that could stop the agent pipeline after the first step
-- Agents now auto-recover from a cut-off response before handing off to the next agent
-
-**AI Bug Fixer**
-- AI-powered bug detection that scans code for issues
-- Suggests fixes with explanations for each detected problem
-- Generates corrected code ready to apply
-
-**Extensible AI Ecosystem**
-- Bring-your-own-provider (BYOP) support — use any OpenAI-compatible API
-- Custom API endpoints and self-hosted AI services fully supported
-- Flexible configuration system for developers and power users
-- Seamless switching between local and remote models
-
-**UI & UX Enhancements**
-- Complete UI redesign and visual improvements
-- Enhanced animations, layouts, and micro-interactions
-- Improved accessibility across the entire IDE
-- Better responsiveness and overall user experience
-
-**Accessibility & Integration**
-- Unified AI experience across editor, terminal, and assistant panels
-- AI features accessible throughout the IDE
-- Keyboard-first design — every feature accessible via shortcuts
-
-</details>
-
-<details>
-
-**Patch Mode**
-- Patch button in top bar and extras popup — forces AI to output only `@@patch` diffs
-- Dedicated patch-only system prompt with zero file creation instructions
-- Full file content sent in user message for maximum AI context
-- 4-strategy auto-converter catches AI output in any format
-- LCS-based diff engine finds ALL changed regions
-- Backend fuzzy matching for resilient patch application
-
-**AI Continuation System**
-- Auto-chains when generation is incomplete, verified against the model's real finish reason
-- Up to 10 continuations with minimal, bounded context per continue
-- Stop button kills the continuation loop
-- Fallback "Save to Project" panel when continuation fails
-
-**System Prompt Improvements**
-- Format rules placed first for free model compliance
-- Shorter, more direct prompts
-- Free model context limits corrected to 16384 tokens
-
-**Bug Fixes**
-- `DiffViewer.captureOrig()` crash fixed
-- False-positive Continue button eliminated
-- Patch apply backend now handles CRLF, tabs, trailing whitespace via fuzzy matching
-- Removed a duplicate continuation handler that ignored the continue limit and could exhaust the model's context window on long sessions
-
-</details>
-
-<details>
-<summary><strong>v1.0.7 — Project-Wide AI Context, Surgical Edits, Skills System & More</strong></summary>
-
-**New Features**
-- **Project-Wide AI Context** — AI reads every file in your project before each message
-- **Surgical AI Edits** — `@@patch:` format for targeted changes without full rewrites
-- **Skills System** — Expert AI behavior presets with @mention autocomplete
-- **HTML Preview in Chat** — Live preview button on every HTML code block
-- **Free Image API** — 20+ categories from Picsum Photos and LoremFlickr
-- **Image Picker** — Visual grid browser for stock images
-- **Smart Portfolio Generation** — Real image URLs injected into AI prompts
-
-**Bug Fixes**
-- Diff viewer blank screen fixed
-- Code block header layout fixed
-- Streaming render fix with requestAnimationFrame batching
-- Auto-scroll pause on manual scroll during streaming
-
-</details>
-
-<details>
-<summary><strong>v1.0.6 — Security Hardening</strong></summary>
-
-Full security audit and hardening release. See the [Security](#security) section for details.
-
-</details>
-
-<br/>
+---
 
 <div align="center">
 
-<img src="frontend/public/assets/logo-mark.svg" width="60" alt="OrinIDE logo" /><br/>
+**MIT License** · made by [Nandan Das](https://github.com/nandandas2407-web)
 
-**Built with care by [Nandan Das](https://orinide.netlify.app)**
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:160B2E,50:7C3AED,100:9D5CFF&height=120&section=footer" width="100%" />
+If OrinIDE helps you, **[star the repo](https://github.com/nandandas2407-web/orin-ide)** and tell a friend.
 
 </div>

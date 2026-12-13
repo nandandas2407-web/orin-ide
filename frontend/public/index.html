@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>OrinIDE</title>
+<title>OrinIDE — Agentic IDE</title>
+<meta name="theme-color" content="#08080C">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="stylesheet" href="vendor/xterm/xterm.min.css">
 <link rel="stylesheet" href="vendor/fonts/fonts.css">
@@ -19,6 +20,9 @@
 <link rel="stylesheet" href="css/agents.css">
   <link rel="stylesheet" href="css/overrides.css">
 <link rel="stylesheet" href="css/glass-clay.css">
+<link rel="stylesheet" href="css/orin-v2.css">
+<link rel="stylesheet" href="css/beast.css">
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
 </head>
 <body>
 
@@ -1930,7 +1934,10 @@
 <!-- App Scripts -->
 <script src="js/utils.js"></script>
 <script src="js/api.js"></script>
+<script src="js/icons.js"></script>
 <script src="js/providers.js"></script>
+<script src="js/providers-plus.js"></script>
+<script src="js/api-plus.js"></script>
 <script src="js/sidebar-position.js"></script>
 <script src="js/global-search.js"></script>
 <script src="js/git-mgr.js"></script>
@@ -1972,6 +1979,10 @@
 <script src="js/app.js"></script>
   <script src="js/orin_patches.js"></script>
   <script src="js/orin_extras.js"></script>
+<script src="js/harness.js"></script>
+<script src="js/mobile-plus.js"></script>
+<script src="js/perf-plus.js"></script>
+<script src="js/beast-loader.js"></script>
 <!-- AGENTS WARNING MODAL -->
 <div class="modal-overlay hidden" id="agent-warn-modal">
   <div class="modal" style="max-width:380px">

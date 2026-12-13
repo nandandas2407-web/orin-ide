@@ -15,13 +15,7 @@ const TERMUX_PATH = [
 
 // ── Security: localhost-only middleware ──────────────────────────────────
 // Blocks any request that didn't originate from 127.0.0.1 / ::1.
-function localOnly(req, res, next) {
-  const ip = req.socket.remoteAddress || '';
-  if (ip === '127.0.0.1' || ip === '::1' || ip === '::ffff:127.0.0.1') {
-    return next();
-  }
-  return res.status(403).json({ error: 'Forbidden: local access only' });
-}
+const { localOnly } = require('../services/netGuard');
 
 // ── Security: project name sanitiser ────────────────────────────────────
 function safeProject(name) {

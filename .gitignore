@@ -1,0 +1,12 @@
+# dependencies & caches
+node_modules/
+frontend/public/vendor/three/
+# runtime / OS
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+# editor
+.vscode/
+.idea/

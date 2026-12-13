@@ -1,0 +1,23 @@
+name: Bug report
+description: Something is broken
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened?, description: What did you expect instead? }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: Steps to reproduce }
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Editor / IDE, Orin Harness (agents), Beast Mode (3D game maker), Beast Copilot / Game Director, Terminal, Import / Export ZIP, Providers / model sync, Mobile / touch, Installer / start script, Other]
+    validations: { required: true }
+  - type: input
+    id: env
+    attributes: { label: Device / OS / browser / Node version, placeholder: "Pixel 8, Android 15, Chrome 130, Termux, Node 20" }
+  - type: textarea
+    id: logs
+    attributes: { label: Console output or screenshots, description: "Beast Mode: open the Console tab. IDE: browser dev tools." }

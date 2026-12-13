@@ -41,7 +41,7 @@ function create(cid, ws, cwd) {
   if (!pty) {
     ws.send(JSON.stringify({
       type: 'terminal:output',
-      data: '\r\n\x1b[33m⚠ node-pty not available — using exec fallback.\x1b[0m\r\n' +
+      data: '\r\n\x1b[33m! node-pty not available — using exec fallback.\x1b[0m\r\n' +
             '\x1b[90mRun setup.sh to enable full interactive terminal.\x1b[0m\r\n$ '
     }));
     return;
@@ -56,10 +56,10 @@ function create(cid, ws, cwd) {
       env,
     });
 
-    t.onData(d => {
-      if (ws.readyState === 1)
-        ws.send(JSON.stringify({ type: 'terminal:output', data: d }));
-    });
+    // batch pty output (≈1 frame per 16 ms) so floods don't saturate the socket
+    let buf = '', timer = null;
+    const flush = () => { timer = null; if (buf && ws.readyState === 1) ws.send(JSON.stringify({ type: 'terminal:output', data: buf })); buf = ''; };
+    t.onData(d => { buf += d; if (buf.length > 32768) { clearTimeout(timer); flush(); } else if (!timer) timer = setTimeout(flush, 16); });
 
     t.onExit(() => {
       if (ws.readyState === 1)
@@ -71,12 +71,12 @@ function create(cid, ws, cwd) {
 
     ws.send(JSON.stringify({
       type: 'terminal:ready',
-      data: `\r\n\x1b[32m✔ OrinIDE Terminal ready\x1b[0m  \x1b[90m(${dir})\x1b[0m\r\n`
+      data: `\r\n\x1b[32mOrinIDE Terminal ready\x1b[0m  \x1b[90m(${dir})\x1b[0m\r\n`
     }));
   } catch (e) {
     ws.send(JSON.stringify({
       type: 'terminal:output',
-      data: `\r\n\x1b[31m✘ Failed to spawn terminal: ${e.message}\x1b[0m\r\n`
+      data: `\r\n\x1b[31mFailed to spawn terminal: ${e.message}\x1b[0m\r\n`
     }));
   }
 }

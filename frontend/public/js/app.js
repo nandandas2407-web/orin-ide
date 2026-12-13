@@ -965,26 +965,7 @@ const ExportMgr = {
       document.getElementById('export-proj-name').textContent = FileTree.project;
       openModal('export-modal');
     });
-    document.getElementById('btn-dl-zip')?.addEventListener('click', async () => {
-      if (!FileTree.project) return;
-      try {
-        toast('Preparing ZIP download...', 'inf', 2000);
-        const res = await fetch(API.exportZipUrl(FileTree.project) + '?_=' + Date.now());
-        if (!res.ok) throw new Error('Export failed (' + res.status + ')');
-        const blob = await res.blob();
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = FileTree.project + '.zip';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 5000);
-        toast('ZIP downloaded', 'ok');
-      } catch (e) {
-        toast('Download error: ' + e.message, 'err');
-      }
-    });
+    // btn-dl-zip is wired once in orin_extras.js (direct streaming download)
     document.getElementById('btn-export-termux')?.addEventListener('click', async () => {
       if (!FileTree.project) return;
       const dir = document.getElementById('inp-termux-path').value.trim() || Cfg.get('exportPath', '/storage/emulated/0/');
@@ -1072,7 +1053,7 @@ const ImportMgr = {
     const msgEl = document.getElementById('import-msg');
 
     // Non-ZIP: treat as individual file — if project is open, upload as asset; else create project
-    if (!file.name.endsWith('.zip')) {
+    if (!/\.zip$/i.test(file.name)) {
       if (FileTree.project) {
         // Upload directly into current project as an asset
         closeModal('import-modal');

@@ -32,13 +32,7 @@ const SKIP = ['node_modules', '.git', '__pycache__', '.DS_Store'];
 
 // ── Security: localhost-only middleware ──────────────────────────────────
 // All file-management APIs are restricted to localhost.
-function localOnly(req, res, next) {
-  const ip = req.socket.remoteAddress || '';
-  if (ip === '127.0.0.1' || ip === '::1' || ip === '::ffff:127.0.0.1') {
-    return next();
-  }
-  return res.status(403).json({ error: 'Forbidden: local access only' });
-}
+const { localOnly } = require('../services/netGuard');
 
 // Apply to all routes in this router
 router.use(localOnly);

@@ -3,15 +3,15 @@ const express = require('express');
 const router = express.Router();
 const path = require('path');
 const fs = require('fs');
-const { ZipArchive } = require('archiver');
-const multer = require('multer');
-const unzipper = require('unzipper');
+// Heavy deps are loaded lazily so server start-up stays fast.
+const lazy = (name) => { let m; return () => (m || (m = require(name))); };
+const _archiver = lazy('archiver'), _multer = lazy('multer'), _unzipper = lazy('unzipper');
 
 const BASE = path.join(process.env.HOME || '/root', 'orin-ide-projects');
 const ensureBase = () => { if (!fs.existsSync(BASE)) fs.mkdirSync(BASE, { recursive: true }); };
 const SKIP = ['node_modules', '.git', '__pycache__'];
 
-const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 200 * 1024 * 1024 } });
+let _upload; const upload = { single: (f) => (req, res, next) => { _upload = _upload || _multer()({ storage: _multer().memoryStorage(), limits: { fileSize: 500 * 1024 * 1024 } }); return _upload.single(f)(req, res, next); } };
 
 // ── Security: project name whitelist ─────────────────────────────────────
 function safeProjectName(name) {
@@ -19,11 +19,7 @@ function safeProjectName(name) {
 }
 
 // ── Security: localhost-only middleware ───────────────────────────────────
-function localOnly(req, res, next) {
-  const ip = req.socket.remoteAddress || '';
-  if (ip === '127.0.0.1' || ip === '::1' || ip === '::ffff:127.0.0.1') return next();
-  res.status(403).json({ error: 'Forbidden' });
-}
+const { localOnly } = require('../services/netGuard');
 
 // ── Security: allowed roots for Termux export ────────────────────────────
 const ALLOWED_EXPORT_ROOTS = [
@@ -45,7 +41,7 @@ router.get('/:proj/zip', localOnly, (req, res) => {
   res.setHeader('Content-Type', 'application/zip');
   res.setHeader('Content-Disposition', `attachment; filename="${safeName}.zip"`);
 
-  const arc = new ZipArchive({ zlib: { level: 9 } });
+  const arc = new (_archiver().ZipArchive)({ zlib: { level: 9 } });
   arc.on('error', e => {
     console.error(e);
     if (!res.headersSent) {

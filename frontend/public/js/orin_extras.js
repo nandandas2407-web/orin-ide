@@ -193,7 +193,7 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     const file = e.dataTransfer.files[0];
     if (!file) return;
-    if (file.name.endsWith('.zip')) window.ImportMgr?._doImport?.(file);
+    if (/\.zip$/i.test(file.name)) window.ImportMgr?._doImport?.(file);
     else if (window.FileTree?.project) window.MediaMgr?._uploadFile?.(file, 'assets');
     else window.ImportMgr?._doImport?.(file);
   });

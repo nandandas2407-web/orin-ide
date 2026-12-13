@@ -1,0 +1,9 @@
+services:
+  orin-ide:
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000"      # local only. Do not publish to the internet.
+    volumes:
+      - orin-projects:/root/orin-ide-projects
+volumes:
+  orin-projects:
