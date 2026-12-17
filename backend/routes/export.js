@@ -33,7 +33,9 @@ router.get('/:proj/zip', localOnly, (req, res) => {
   if (!safeProjectName(req.params.proj))
     return res.status(400).json({ error: 'Invalid project name' });
 
-  const projPath = path.join(BASE, req.params.proj);
+  const root = path.join(BASE, req.params.proj);
+  const gameOnly = req.query.dir === 'game';
+  const projPath = gameOnly ? path.join(root, 'game') : root;
   if (!fs.existsSync(projPath)) return res.status(404).json({ error: 'Not found' });
 
   // Safe filename: safeProjectName already ensures no quotes/newlines
@@ -58,6 +60,7 @@ router.get('/:proj/zip', localOnly, (req, res) => {
     if (SKIP.some(s => entry.name.split('/').includes(s))) return false;
     return entry;
   });
+  if (gameOnly && fs.existsSync(path.join(root, 'assets'))) arc.directory(path.join(root, 'assets'), req.params.proj + '/assets');
   arc.finalize();
 });
 

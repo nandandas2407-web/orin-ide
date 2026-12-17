@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.3.0
+## 1.3.1
 ### Added
 - **Beast Mode**: a Unity/Godot-style 3D game maker. Scene view with gizmos, hierarchy, inspector, library with drag and drop, lighting and effects, on-screen controls designer, script editor, console, play mode and standalone export.
 - **Beast Copilot**: live chat AI that operates the editor (objects, prefabs, lighting, controls, scripts, animation clips, play-tests) with per-turn undo.

@@ -96,7 +96,7 @@ case "$PLATFORM" in
     PKG_MGR="brew"; PKG_UPDATE=(brew update);;
   *)
     warn "Unrecognized platform — skipping automatic package install."
-    info "OrinIDE still runs fine here as long as Node.js 18+ is installed."
+    info "OrinIDE still runs fine here as long as Node.js 20.19+ is installed."
     info "Install manually if needed: git, python3, curl, wget, unzip."
     exit 0
     ;;
@@ -116,6 +116,8 @@ install_pkg() {
     macos)  name="$brew"   ;;
   esac
   [ "$name" = "-" ] && return 0
+  case "$name" in python3|python) command -v python3 >/dev/null 2>&1 && { ok "$name (already installed)"; return 0; } ;;
+    *) command -v "$name" >/dev/null 2>&1 && { ok "$name (already installed)"; return 0; } ;; esac
 
   case "$PKG_MGR" in
     pkg)     spin_run "$name" pkg install -y "$name" ;;
@@ -127,6 +129,16 @@ install_pkg() {
 }
 
 # ── 1. Update package index ─────────────────────────────────────
+FULL=0; [ "${1:-}" = "--full" ] && FULL=1
+if [ "$FULL" = 0 ]; then
+  command -v node >/dev/null 2>&1 && command -v git >/dev/null 2>&1 || { spin_run "package index" "${PKG_UPDATE[@]}"; install_pkg git git git git git; install_pkg nodejs-lts nodejs nodejs nodejs node; }
+  install_pkg unzip unzip unzip unzip unzip
+  mkdir -p "$HOME/orin-ide-projects"
+  cd "$(dirname "${BASH_SOURCE[0]}")" && case "$PWD" in */node_modules/*) ok "npm dependencies (installed by npm)" ;; *) spin_run "npm dependencies" npm install --omit=dev --no-audit --no-fund --prefer-offline ;; esac
+  ok "Ready. Run ./start.sh  (use './setup.sh --full' for compilers and extra languages)"
+  exit 0
+fi
+
 step 1 "Updating package index ($PKG_MGR)..."
 spin_run "package index" "${PKG_UPDATE[@]}"
 

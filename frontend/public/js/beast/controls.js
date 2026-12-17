@@ -9,17 +9,20 @@ export class ControlsOverlay {
     this.container = container; this.input = input; this.editable = editable; this.onChange = onChange; this.onSelect = onSelect;
     this.defs = []; this.selected = null; this.scale = 1; this.root = document.createElement('div');
     this.root.className = 'bc-root' + (editable ? ' bc-edit' : '');
+    if (!editable) container.querySelectorAll(':scope > .bc-root').forEach(n => n.remove());
     container.appendChild(this.root);
     this._keys = new Set(); this._binds = new Map();
     if (keyboard && !editable) {
       this._kd = (e) => this._key(e, true); this._ku = (e) => this._key(e, false);
       window.addEventListener('keydown', this._kd); window.addEventListener('keyup', this._ku);
       this._blur = () => { this._keys.clear(); input.reset(); }; window.addEventListener('blur', this._blur);
-      // mouse: left click = 'shoot' unless it lands on a control; drag = look
-      this._md = (e) => { if (e.pointerType !== 'mouse' || e.target.closest('.bc-ctl')) return; this._drag = { x: e.clientX, y: e.clientY }; if (e.button === 0) input.press('shoot'); };
-      this._mm = (e) => { if (!this._drag) return; const dx = e.clientX - this._drag.x, dy = e.clientY - this._drag.y; this._drag = { x: e.clientX, y: e.clientY }; input.setLook(Math.max(-1, Math.min(1, dx / 14)), Math.max(-1, Math.min(1, dy / 14))); clearTimeout(this._lt); this._lt = setTimeout(() => input.setLook(0, 0), 50); };
-      this._mu = () => { if (this._drag) { this._drag = null; input.release('shoot'); input.setLook(0, 0); } };
-      container.addEventListener('pointerdown', this._md); window.addEventListener('pointermove', this._mm); window.addEventListener('pointerup', this._mu);
+      // drag / swipe on empty screen = turn the camera (touch + mouse)
+      container.style.touchAction = 'none';
+      let look = null;
+      this._md = (e) => { if (look || e.target.closest('.bc-ctl, button')) return; look = { id: e.pointerId, x: e.clientX, y: e.clientY }; if (e.pointerType === 'mouse' && e.button === 0) input.press('shoot'); };
+      this._mm = (e) => { if (!look || e.pointerId !== look.id) return; input.drag.x += e.clientX - look.x; input.drag.y += e.clientY - look.y; look.x = e.clientX; look.y = e.clientY; };
+      this._mu = (e) => { if (look && e.pointerId === look.id) { look = null; input.release('shoot'); } };
+      container.addEventListener('pointerdown', this._md); window.addEventListener('pointermove', this._mm); window.addEventListener('pointerup', this._mu); window.addEventListener('pointercancel', this._mu);
     }
   }
 
@@ -114,7 +117,7 @@ export class ControlsOverlay {
 
   destroy() {
     if (this._kd) { window.removeEventListener('keydown', this._kd); window.removeEventListener('keyup', this._ku); window.removeEventListener('blur', this._blur); }
-    if (this._md) { this.container.removeEventListener('pointerdown', this._md); window.removeEventListener('pointermove', this._mm); window.removeEventListener('pointerup', this._mu); }
+    if (this._md) { this.container.removeEventListener('pointerdown', this._md); window.removeEventListener('pointermove', this._mm); window.removeEventListener('pointerup', this._mu); window.removeEventListener('pointercancel', this._mu); }
     this.root.remove(); this.input.reset();
   }
 }

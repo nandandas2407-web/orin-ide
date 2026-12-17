@@ -19,12 +19,12 @@ while [ $# -gt 0 ]; do
 done
 export PORT
 
-command -v node >/dev/null 2>&1 || { echo "✖ Node.js 18+ is required (Termux: pkg install nodejs)"; exit 1; }
+command -v node >/dev/null 2>&1 || { echo "✖ Node.js 20.19+ is required (Termux: pkg install nodejs)"; exit 1; }
 
-# Install ONLY if something is actually missing (the old script ran npm install on every start).
-if [ "$FORCE" = 1 ] || ! node -e "['express','ws','archiver','unzipper','multer','chokidar','mime-types'].forEach(m=>require.resolve(m))" >/dev/null 2>&1; then
+# Install ONLY if a dependency folder is missing.
+if [ "$FORCE" = 1 ] || ! node -e "const fs=require('fs');process.exit(Object.keys(require('./package.json').dependencies).every(d=>fs.existsSync('node_modules/'+d+'/package.json'))?0:1)"; then
   echo "◆ Installing dependencies (first run only)…"
-  npm install --omit=dev --no-audit --no-fund --loglevel=error
+  npm install --omit=dev --no-audit --no-fund --prefer-offline --loglevel=error
 fi
 
 mkdir -p "$HOME/orin-ide-projects"

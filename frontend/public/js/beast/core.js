@@ -138,7 +138,7 @@ export function validateScene(d) {
 
 /* ────────────────────────── INPUT ────────────────────────── */
 export class InputState {
-  constructor() { this.joy = { x: 0, y: 0 }; this.key = { x: 0, y: 0 }; this.look = { x: 0, y: 0 }; this._down = new Set(); this._pressed = new Set(); this._released = new Set(); }
+  constructor() { this.joy = { x: 0, y: 0 }; this.key = { x: 0, y: 0 }; this.look = { x: 0, y: 0 }; this._down = new Set(); this._pressed = new Set(); this._released = new Set(); this.drag = { x: 0, y: 0 }; }
   get move() {
     let x = this.joy.x + this.key.x, y = this.joy.y + this.key.y; const m = Math.hypot(x, y);
     if (m > 1) { x /= m; y /= m; }
@@ -388,9 +388,14 @@ self.update = (dt) => {
   if (input.button('shoot') && cd <= 0 && game.player) {
     cd = 0.16;
     const d = new THREE.Vector3(); game.camera.getWorldDirection(d);
-    const o = game.camera.position.clone().addScaledVector(d, 1.4);
-    game.spawn('sphere', { pos: [o.x, o.y - 0.1, o.z], scl: [0.22, 0.22, 0.22], color: '#ffd23f', physics: 'dynamic', tag: 'bullet', script: 'bullet.js', velocity: [d.x * 48, d.y * 48, d.z * 48], gravity: false });
-    game.shake(0.04);
+    const ray = new THREE.Ray(game.camera.position.clone(), d), hit = new THREE.Vector3();
+    let best = null, dist = 200;
+    for (const o of [...game.findAll('target'), ...game.findAll('cover')]) {
+      const s = o.node.scale, box = new THREE.Box3().setFromCenterAndSize(o.node.position, new THREE.Vector3(s.x * 1.2, s.y * 1.2, s.z * 1.2));
+      if (ray.intersectBox(box, hit) && hit.distanceTo(ray.origin) < dist) { dist = hit.distanceTo(ray.origin); best = o; }
+    }
+    if (best && best.tag === 'target') { best.destroy(); st.score++; game.ui.text('score', 'Targets: ' + st.score); game.shake(0.08); }
+    else game.shake(0.02);
   }
   if (game.findAll('target').length < 6) game.spawn('box', { pos: [game.random(-16, 16), game.random(1, 4), game.random(-16, 4)], scl: [1.2, 1.2, 1.2], color: '#ef4444', physics: 'static', tag: 'target', script: 'target.js' });
 };`;
@@ -418,15 +423,22 @@ self.update = (dt) => {
     st.next -= 11 + Math.random() * 8 - Math.min(5, st.dist / 150);
   }
 };`;
-const RUN_PLAYER = `// custom controller: auto-run forward, steer with the stick / A-D, jump with the button
+const RUN_PLAYER = `// auto-run: swipe or push the stick left/right to change lane, swipe up / JUMP to jump
 self.controller = false;
+let lane = 0, sx = 0, sy = 0, held = false;
 self.update = (dt) => {
-  const b = self.velocity, st = game.state;
-  const mx = input.move.x;
-  self.velocity = [mx * 8, b[1], -st.speed];
-  if (input.pressed('jump') && self.onGround) self.velocity = [self.velocity[0], 10.5, -st.speed];
-  game.camera.position.set(self.position.x * 0.5, self.position.y + 4.2, self.position.z + 9);
-  game.camera.lookAt(self.position.x * 0.5, self.position.y + 1, self.position.z - 6);
+  const b = self.velocity, st = game.state, mx = input.move.x;
+  sx += input.drag.x; sy += input.drag.y; input.drag.x = input.drag.y = 0;
+  let turn = 0, jump = input.pressed('jump');
+  if (Math.abs(sx) > 40) { turn = Math.sign(sx); sx = sy = 0; }
+  if (sy < -40) { jump = true; sx = sy = 0; }
+  sx *= 0.9; sy *= 0.9;
+  if (Math.abs(mx) > 0.5 && !held) turn = Math.sign(mx);
+  held = Math.abs(mx) > 0.5;
+  lane = Math.max(-1, Math.min(1, lane + turn));
+  self.velocity = [(lane * 3 - self.position.x) * 12, jump && self.onGround ? 11 : b[1], -st.speed];
+  game.camera.position.set(self.position.x * 0.5, self.position.y + 3.6, self.position.z + 8);
+  game.camera.lookAt(self.position.x * 0.5, self.position.y + 0.8, self.position.z - 7);
 };
 self.onCollide = (other) => { if (other.tag === 'obstacle') game.gameOver('You ran ' + Math.floor(game.state.dist) + ' m'); };`;
 const RUN_GEM = `self.update = (dt) => { self.rotation.y += dt * 4; if (game.player && self.position.z > game.player.position.z + 12) self.destroy(); };
@@ -598,15 +610,15 @@ export const STARTERS = {
     o.push(mk('capsule', 'Player', [0, 1.2, 12], { color: '#9D5CFF', physics: 'player', tag: 'player' }));
     o.push(solid('Arena Floor', [0, -0.5, -2], [44, 1, 44], '#27273a', { castShadow: false }));
     [[0, 3, -24, 44, 6, 1], [0, 3, 20, 44, 6, 1], [-22, 3, -2, 1, 6, 44], [22, 3, -2, 1, 6, 44]].forEach((w, i) => o.push(solid('Wall ' + (i + 1), [w[0], w[1], w[2]], [w[3], w[4], w[5]], '#3f3f63')));
-    [[-8, 1.5, 0], [8, 1.5, -6], [0, 1.5, -10], [-10, 1.5, -14], [11, 1.5, 6]].forEach((p, i) => o.push(solid('Cover ' + (i + 1), p, [3, 3, 3], '#7C3AED')));
+    [[-8, 1.5, 0], [8, 1.5, -6], [0, 1.5, -10], [-10, 1.5, -14], [11, 1.5, 6]].forEach((p, i) => o.push(solid('Cover ' + (i + 1), p, [3, 3, 3], '#7C3AED', { tag: 'cover' })));
     for (let i = 0; i < 6; i++) o.push(mk('box', 'Target ' + (i + 1), [-15 + i * 6, 2 + (i % 2), -16 + (i % 3) * 3], { scl: [1.2, 1.2, 1.2], color: '#ef4444', physics: 'static', tag: 'target', script: 'target.js' }));
-    return validateScene({ name: 'FPS Target Arena', objects: o, controls: CONTROL_PRESETS['Shooter'], settings: { ...SKY_PRESETS.Neon, camera: { mode: 'first', distance: 6, height: 3, fov: 75 }, player: { speed: 7, jump: 8.5, sprint: 1.5 } }, scripts: { 'main.js': FPS_MAIN, 'bullet.js': FPS_BULLET, 'target.js': FPS_TARGET } });
+    return validateScene({ name: 'FPS Target Arena', objects: o, controls: CONTROL_PRESETS['Shooter'], settings: { ...SKY_PRESETS.Neon, bloom: { on: false, strength: 0, radius: 0, threshold: 1 }, camera: { mode: 'first', distance: 6, height: 3, fov: 75 }, player: { speed: 7, jump: 8.5, sprint: 1.5 } }, scripts: { 'main.js': FPS_MAIN, 'bullet.js': FPS_BULLET, 'target.js': FPS_TARGET } });
   },
   'Endless Runner 3D': () => {
     const o = [];
     o.push(mk('capsule', 'Player', [0, 1.2, 0], { color: '#c9a6ff', physics: 'player', tag: 'player', script: 'player.js' }));
     o.push(mk('box', 'Road', [0, -0.5, -100], { scl: [10, 1, 400], color: '#2a2745', castShadow: false, script: 'ground.js' }));
-    return validateScene({ name: 'Endless Runner', objects: o, controls: CONTROL_PRESETS['Runner'].concat([{ type: 'joystick', action: 'move', label: '', x: 16, y: 76, size: 120 }]),
+    return validateScene({ name: 'Endless Runner', objects: o, controls: CONTROL_PRESETS['Runner'].filter(c => c.label !== 'SLIDE' && c.action !== 'slide').concat([{ type: 'joystick', action: 'move', label: '', x: 16, y: 76, size: 120 }]),
       settings: { ...SKY_PRESETS.Sunset, camera: { mode: 'third', distance: 9, height: 4, fov: 70 }, floor: { on: true, y: 0 }, fog: { on: true, color: '#e88a6a', near: 30, far: 120 }, gravity: -30 },
       scripts: { 'main.js': RUN_MAIN, 'player.js': RUN_PLAYER, 'gem.js': RUN_GEM, 'cleanup.js': RUN_CLEAN, 'ground.js': RUN_GROUND } });
   },

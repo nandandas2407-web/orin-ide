@@ -79,7 +79,7 @@ async function boot() {
   tc.addEventListener('objectChange', () => { const d = selDef(), n = S.game.nodes.get(S.sel); if (!d || !n) return; d.pos = [n.position.x, n.position.y, n.position.z].map(r3); d.rot = [n.rotation.x, n.rotation.y, n.rotation.z].map(r3); d.scl = [n.scale.x, n.scale.y, n.scale.z].map(r3); syncTransformInputs(); scheduleSave(); });
   tc.addEventListener('mouseUp', () => pushHist());
   game.onFrame = () => {
-    orbit.update();
+    if (!game.playing) orbit.update(); // never fight the game camera
     if (S.box) S.box.update();
     if (S.cycle) { const s = D().settings; s.sun.az = (s.sun.az + 0.35) % 360; s.sun.el = 8 + (Math.sin(performance.now() / 4000) * 0.5 + 0.5) * 70; S.game.applySettings(); }
   };
@@ -525,11 +525,25 @@ async function play() {
 }
 async function stop() { if (!S.playing) return; await S.game.stopPlay(); select(S.sel); log('log', '— Stopped —'); }
 
+async function offerZip() {
+  const res = await fetch(`/api/export/${encodeURIComponent(S.project)}/zip?dir=game`);
+  if (!res.ok) throw new Error('ZIP download failed (' + res.status + ')');
+  const file = new File([await res.blob()], `${S.project}-game.zip`, { type: 'application/zip' });
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;display:flex;gap:8px;padding:10px;border-radius:14px;background:#16161f';
+  const btn = (label, fn) => { const b = document.createElement('button'); b.className = 'bm-btn'; b.textContent = label; b.onclick = fn; box.appendChild(b); };
+  btn('Save ZIP', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); });
+  if (navigator.canShare?.({ files: [file] })) btn('Share', () => navigator.share({ files: [file], title: file.name }).catch(() => {}));
+  btn('Close', () => box.remove());
+  document.body.appendChild(box);
+}
+
 async function exportGame(open) {
   showLoading('Exporting game…');
   try {
     await flushSave();
     const get = async (p) => (await fetch(p)).text();
+    const art = await get('/js/beast/art.js'); await API.writeFile(S.project, 'game/runtime/art.js', art);
     const [core, ctl, rt, css] = await Promise.all([get('/js/beast/core.js'), get('/js/beast/controls.js'), get('/js/beast/runtime.js'), get('/css/beast.css')]);
     const W = (p, c) => API.writeFile(S.project, p, c);
     await Promise.all([W('game/runtime/core.js', core), W('game/runtime/controls.js', ctl), W('game/runtime/runtime.js', rt), W('game/style.css', css)]);
@@ -552,6 +566,7 @@ addEventListener('contextmenu', (e) => e.preventDefault());
     try { FileTree.refresh(); } catch { /* ignore */ }
     toast('Exported to game/index.html — zip the project to share it', 'ok', 4000);
     if (open) window.open(`/api/preview/${encodeURIComponent(S.project)}/game/index.html`, '_blank');
+    else await offerZip();
   } catch (e) { toast('Export failed: ' + e.message, 'err', 5000); } finally { hideLoading(); }
 }
 

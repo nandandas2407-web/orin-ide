@@ -8,7 +8,7 @@
 [![Forks](https://img.shields.io/github/forks/nandandas2407-web/orin-ide?style=for-the-badge&color=7C3AED&labelColor=08080C)](https://github.com/nandandas2407-web/orin-ide/network/members)
 [![Issues](https://img.shields.io/github/issues/nandandas2407-web/orin-ide?style=for-the-badge&color=C084FC&labelColor=08080C)](https://github.com/nandandas2407-web/orin-ide/issues)
 [![License](https://img.shields.io/badge/license-MIT-C9A6FF?style=for-the-badge&labelColor=08080C)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.3.0-9D5CFF?style=for-the-badge&labelColor=08080C)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.3.1-9D5CFF?style=for-the-badge&labelColor=08080C)](CHANGELOG.md)
 
 [![Node](https://img.shields.io/badge/node-%E2%89%A518-7C3AED?style=flat-square&logo=nodedotjs&logoColor=white&labelColor=16161E)](https://nodejs.org)
 [![Works on Android](https://img.shields.io/badge/Android-Termux%20ready-9D5CFF?style=flat-square&logo=android&logoColor=white&labelColor=16161E)](#run-it)
@@ -25,7 +25,7 @@
 
 **OrinIDE** is a self-hosted IDE with an **agent harness** (planner, coder and reviewer on any AI provider) and **Beast Mode**, a drag-and-drop **3D game maker** with touch controls and a live AI Copilot that can build a whole game from one sentence.
 
-[**Run it**](#run-it) &nbsp;·&nbsp; [**Beast Mode**](#beast-mode) &nbsp;·&nbsp; [**Harness**](#the-orin-harness) &nbsp;·&nbsp; [**Providers**](#providers-and-live-model-sync) &nbsp;·&nbsp; [**What's new**](#whats-new-in-v130) &nbsp;·&nbsp; [**Roadmap**](#roadmap) &nbsp;·&nbsp; [**Share**](#share-it)
+[**Run it**](#run-it) &nbsp;·&nbsp; [**Beast Mode**](#beast-mode) &nbsp;·&nbsp; [**Harness**](#the-orin-harness) &nbsp;·&nbsp; [**Providers**](#providers-and-live-model-sync) &nbsp;·&nbsp; [**What's new**](#whats-new-in-v120) &nbsp;·&nbsp; [**Roadmap**](#roadmap) &nbsp;·&nbsp; [**Share**](#share-it)
 
 <br>
 
@@ -59,33 +59,6 @@ cd orin-ide
 
 <details>
 <summary><b>Other ways to run it</b> (npx, Docker, Codespaces, Termux, Windows)</summary>
-
-### Android (Termux)
-
-```bash
-pkg update -y && pkg install -y nodejs git
-npm install -g orin-ide
-orin-ide
-```
-
-Then open http://127.0.0.1:3000 in Chrome. Tip: use "Add to Home screen" for a full-screen app.
-
-<details>
-<summary>Lighter install (Node and git only)</summary>
-
-The normal install also sets up C/C++, Python, Ruby, Lua and PHP so you can run code in those languages. If you only need the IDE:
-
-```bash
-npm install -g orin-ide --ignore-scripts
-orin-ide
-```
-</details>
-
-<details>
-<summary>Install errors like "dpkg was interrupted"?</summary>
-
-Run `dpkg --configure -a`, then `apt --fix-broken install -y`, then try again. Install Termux from F-Droid or GitHub, not the Play Store.
-</details>
 
 | How | Command |
 |---|---|
@@ -139,7 +112,19 @@ Add your API key in **Settings → Providers**. OpenRouter free models work with
 
 ---
 
-## What's new in v1.3.0
+## What's new in v1.3.1
+
+- The game camera follows the player inside the editor; swipe anywhere to look around
+- Touch controls appear only during play (edit them in the Controls tab)
+- Empty and custom projects get no automatic scenery
+- FPS shots hit instantly where the crosshair points
+- `./setup.sh` installs only what is needed (`--full` adds compilers and languages)
+- `./setup.sh` installs npm packages up front, so the first `./start.sh` is fast
+
+- Swipe the screen to move the camera (phone and mouse)
+- New art layer: animated characters, scenery, effects, FPS weapon; lane-based endless runner
+- Export now offers **Save ZIP** (and Share where the browser allows it)
+- Requires Node 20.19+
 
 | | |
 |---|---|

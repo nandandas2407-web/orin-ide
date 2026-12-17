@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { Physics, InputState, compileScript, validateScene, makeObject, DEFAULT_SETTINGS } from './core.js';
 import { ControlsOverlay } from './controls.js';
+import { createArt } from './art.js';
 
 const PRIMS = {
   box: () => new THREE.BoxGeometry(1, 1, 1),
@@ -41,7 +42,7 @@ export class Game {
       side: THREE.BackSide, depthWrite: false, fog: false,
       uniforms: { top: { value: new THREE.Color('#3f86f0') }, bottom: { value: new THREE.Color('#cfe6ff') } },
       vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
-      fragmentShader: 'uniform vec3 top; uniform vec3 bottom; varying vec3 vP; void main(){ float h = clamp(vP.y*0.5+0.5,0.0,1.0); gl_FragColor = vec4(mix(bottom, top, pow(h,0.8)), 1.0); #include <colorspace_fragment>\n }',
+      fragmentShader: 'uniform vec3 top; uniform vec3 bottom; varying vec3 vP; void main(){ float h = clamp(vP.y*0.5+0.5,0.0,1.0); gl_FragColor = vec4(mix(bottom, top, pow(h,0.8)), 1.0);\n#include <colorspace_fragment>\n }',
     });
     this.sky = new THREE.Mesh(new THREE.SphereGeometry(600, 24, 16), this.skyMat); this.sky.renderOrder = -10; this.sky.frustumCulled = false;
     this.scene.add(this.sky);
@@ -230,6 +231,8 @@ export class Game {
     const mx = n.userData.mixer; if (mx) this.mixers = this.mixers.filter(m => m !== mx);
   }
   async rebuild(data) {
+    await this.stopPlay();
+    this.container.querySelectorAll(':scope > .bc-root, :scope > .bg-hud, :scope > .bg-end').forEach(n => n.remove());
     for (const id of [...this.nodes.keys()]) this.removeObject(id);
     this.data = validateScene(data || this.data);
     await this.applySettings();
@@ -423,6 +426,8 @@ export class Game {
       const b = P.body, mv = inp.move, look = inp.look;
       const mode = S.camera.mode;
       cam.yaw -= look.x * dt * 2.6; cam.pitch = Math.max(-0.2, Math.min(1.2, cam.pitch + look.y * dt * 1.8 * (mode === 'first' ? -1 : 1)));
+      // swipe: finger right turns right, finger up looks up
+      cam.yaw -= inp.drag.x * 0.006; cam.pitch = Math.max(-0.2, Math.min(1.2, cam.pitch + inp.drag.y * 0.004)); inp.drag.x = inp.drag.y = 0;
       if (mode === 'top') cam.yaw = 0;
       const fx = -Math.sin(cam.yaw), fz = -Math.cos(cam.yaw), rx = -fz, rz = fx;
       let dx, dz;
@@ -450,7 +455,10 @@ export class Game {
       }
       b.pos[0] = nx; b.pos[1] = ny; b.pos[2] = nz;
     }
-    this._camera(dt);
+    if (this._artFor !== this.physics) { this._art?.dispose(); this._art = createArt(this); this._artFor = this.physics; }
+    this._art.step(dt);
+    // games with their own controller (runner) also own the camera
+    if (!P || P.controller !== false) this._camera(dt);
     inp.endFrame();
   }
 
@@ -486,6 +494,7 @@ export class Game {
   }
 
   async stopPlay() {
+    this._art?.dispose(); this._art = this._artFor = null;
     if (!this.playing) return;
     this.playing = false;
     for (const go of [...this.gos.values()]) if (this._spawned.has(go.id)) { this.removeObject(go.id); }

@@ -1,7 +1,7 @@
 {
   "name": "orin-ide",
-  "version": "1.3.0",
-  "description": "Agentic AI IDE for browser and phone: multi-provider AI harness (OpenRouter, NVIDIA NIM, Groq, Gemini…), planner/coder/reviewer agents, live free-model sync, time-travel checkpoints, mobile touch editor, Monaco, terminal and live preview.",
+  "version": "1.3.1",
+  "description": "Agentic AI IDE for browser and phone: multi-provider AI harness (OpenRouter, NVIDIA NIM, Groq, Gemini\u2026), planner/coder/reviewer agents, live free-model sync, time-travel checkpoints, mobile touch editor, Monaco, terminal and live preview.",
   "author": "Nandan Das <nandandas2407@gmail.com>",
   "license": "MIT",
   "homepage": "https://github.com/nandandas2407-web/orin-ide#readme",
@@ -75,7 +75,7 @@
     "ws": "^8.21.0"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.19.0"
   },
   "files": [
     "bin/",
